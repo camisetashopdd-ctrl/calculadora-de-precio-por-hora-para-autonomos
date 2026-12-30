@@ -1,0 +1,210 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculadora de precio por hora para autónomos</title><meta name="description" content="Herramienta para autónomos que empiezan: suma gastos, sueldo e impuestos y divide entre horas facturables. Obtén tu precio base exacto."><meta property="og:type" content="website"><meta property="og:title" content="Calculadora de precio por hora para autónomos"><meta property="og:description" content="Herramienta para autónomos que empiezan: suma gastos, sueldo e impuestos y divide entre horas facturables. Obtén tu precio base exacto."><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de precio por hora para autónomos","description":"Herramienta para autónomos que empiezan: suma gastos, sueldo e impuestos y divide entre horas facturables. Obtén tu precio base exacto.","inLanguage":"es","applicationCategory":"BusinessApplication","operatingSystem":"Cualquiera","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué el sueldo que pido es bruto y no neto?","acceptedAnswer":{"@type":"Answer","text":"Porque la calculadora aplica el tipo impositivo sobre el total (gastos + sueldo) para estimar la carga fiscal completa. Si metes el neto, el cálculo de impuestos sale mal y te quedas corto."}},{"@type":"Question","name":"¿Qué hago si mis horas facturables reales son mucho menores a la estimación?","acceptedAnswer":{"@type":"Answer","text":"Vuelve a calcular con la cifra real. Si facturas 80 horas en vez de 120, tu precio hora sube automáticamente. No bajes el precio para compensar; reduce gastos o sube la tarifa."}},{"@type":"Question","name":"¿El tipo impositivo incluye IVA?","acceptedAnswer":{"@type":"Answer","text":"No. El IVA es un dinero que cobras para Hacienda y no es tuyo. El tipo impositivo estimado cubre IRPF y cotizaciones. El IVA se repercute en la factura aparte."}},{"@type":"Question","name":"¿Sirve esta calculadora para sociedades (SL) o solo para autónomos persona física?","acceptedAnswer":{"@type":"Answer","text":"Está pensada para autónomos persona física. En una SL la estructura de costes, retribuciones (nómina vs dividendos) e impuestos (Impuesto de Sociedades) es distinta y requiere otro modelo."}}]}]</script><style>@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/bricolage-grotesque-0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/bricolage-grotesque-0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/bricolage-grotesque-0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/instrument-sans-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/instrument-sans-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(letras/instrument-sans-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;background:#f5f5fb;color:#171a2e}
+h1,h2,h3,.gr,.cifra{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.w{width:min(1180px,100% - 2rem);margin-inline:auto}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid #3b47b8;outline-offset:2px}
+header{background:#1b2147;color:#fff;padding:1.1rem 0 5.5rem}header nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.92rem}header nav b{font:700 1.3rem "Bricolage Grotesque",sans-serif}header nav b::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.45em;background:#ffc247;border-radius:3px}header nav a{opacity:.9}
+h1{font-size:clamp(2rem,5.2vw,3.5rem);margin:2.2rem 0 .7rem;max-width:25ch}header .lema{font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:56ch;opacity:.92}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27rem);gap:1.25rem;margin-top:-3.6rem;align-items:start}
+.tarjeta{background:#fff;border:1px solid #d3d5e6;border-radius:18px;padding:1.3rem 1.4rem;box-shadow:0 10px 30px rgb(0 0 0/.07)}
+fieldset{border:0;margin:0 0 1.1rem}fieldset:last-of-type{margin:0}legend{font:700 1.2rem "Bricolage Grotesque",sans-serif;margin-bottom:.7rem}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.9rem 1.2rem}
+.campo label{display:block;font-weight:600;font-size:.93rem}.caja{display:flex;align-items:center;border:1.5px solid #d3d5e6;border-radius:10px;background:#f5f5fb;margin:.25rem 0}.caja:focus-within{border-color:#3b47b8;box-shadow:0 0 0 3px #3b47b833}
+.caja input{flex:1;min-width:0;border:0;background:none;font:600 1.15rem "Instrument Sans",sans-serif;color:inherit;padding:.5rem .7rem;min-height:44px}.caja input:focus{outline:0}.caja span{padding-right:.7rem;color:#585d78;font-size:.9rem}
+.campo p{font-size:.8rem;line-height:1.4;color:#585d78}.campo.fuera .caja{border-color:#b5470f;border-style:dashed}
+.res{position:sticky;top:.8rem}.principal{display:block;border-bottom:1px solid #d3d5e6;padding-bottom:.8rem}.principal .cifra{display:block;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:700;font-variant-numeric:tabular-nums}.principal .estado{display:inline-block;font-weight:700;border:2px solid;border-radius:99px;padding:0 .7rem;font-size:.85rem}
+.pierde{color:#a63d0a}.gana{color:#3b47b8}
+.fila{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid #d3d5e6}.fila .cifra{font-size:1.35rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.barra{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:.9rem 0 .5rem;background:#d3d5e6}.barra i{display:block;border-right:2px solid #fff;min-width:0}
+.t0{background:#9aa5a1}.t1{background:repeating-linear-gradient(45deg,#1b2147 0 6px,#ffffff40 6px 8px),#1b2147}.t2{background:repeating-linear-gradient(90deg,#8a4b12 0 5px,#ffffff55 5px 7px),#8a4b12}.t3{background:radial-gradient(#fff9 1.5px,#6b5b95 2px) 0 0/9px 9px}.t4{background:#ffc247}
+.leyenda{list-style:none;font-size:.86rem}.leyenda li{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem;align-items:center;padding:.1rem 0}.leyenda i{width:16px;height:16px;border-radius:4px}
+.acciones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}button{font:600 .92rem "Instrument Sans",sans-serif;color:inherit;background:#fff;border:1.5px solid #171a2e;border-radius:10px;min-height:44px;padding:.4rem .85rem;cursor:pointer}button.pr{background:#1b2147;border-color:#1b2147;color:#fff}
+section{padding-block:clamp(2.2rem,5vw,3.6rem) 0}h2{font-size:clamp(1.55rem,3vw,2.2rem);margin-bottom:1rem}h3{font-size:1.2rem;margin-bottom:.5rem}
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.1rem}.plat{display:flex;flex-direction:column;gap:.55rem}.plat.sel{border:2.5px solid #3b47b8}
+.plat .marcas{min-height:1.7rem;display:flex;gap:.4rem;flex-wrap:wrap}.chapa{font-weight:700;font-size:.78rem;border-radius:99px;padding:.1rem .6rem;background:#ffc247;color:#241600}.chapa.el{background:#3b47b8;color:#fff}
+.plat .grande{font:700 2.1rem/1.1 "Bricolage Grotesque",sans-serif}.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:end}.ed label{font-size:.78rem;font-weight:600;display:block}.ed .caja input{font-size:1rem;min-height:40px;padding:.3rem .5rem}.nota{font-size:.8rem;line-height:1.45;color:#585d78}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93rem}th,td{text-align:right;padding:.5rem .6rem;border-bottom:1px solid #d3d5e6;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{border-bottom:2px solid #171a2e;white-space:normal;vertical-align:bottom}tr.tuyo{background:#ffc2472e;font-weight:700}
+.texto{max-width:68ch}.texto p{margin-bottom:.9rem}.texto h2{margin-top:2rem}details{border-top:1px solid #d3d5e6;padding:.8rem 0}summary{cursor:pointer;font-weight:600;min-height:30px}details p{margin-top:.4rem}
+footer{margin-top:3rem;border-top:1px solid #d3d5e6;padding:1.6rem 0 2.2rem;font-size:.86rem;color:#585d78}footer ul{margin:.4rem 0 .8rem 1.1rem}
+@media(max-width:860px){.app{grid-template-columns:1fr}.res{position:static;order:-1}header{padding-bottom:4.6rem}.tarjeta{padding:1.1rem}}
+@media(max-width:420px){.tabla table{font-size:.8rem}th,td{padding:.4rem .3rem}}
+@media print{header{background:none;color:#000;padding:0}header nav a,.acciones,footer ul{display:none}.app{margin-top:1rem;grid-template-columns:1fr 1fr}.res{position:static}.tarjeta{box-shadow:none;break-inside:avoid}.campo p{display:none}body{background:#fff;font-size:11px}.texto,details{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div class="w"><nav><b>Calculadora</b><a href="#como">Cómo se calcula</a></nav><h1>Calculadora de precio por hora para autónomos</h1><p class="lema">Calcula tu tarifa hora mínima y trabaja sin perder dinero</p></div></header>
+<main class="w">
+<div class="app">
+<form class="tarjeta" id="datos" onsubmit="return false"><fieldset><legend>Tu trabajo</legend><div class="campos"><div class="campo"><label for="f-horas">Horas al mes</label><div class="caja"><input id="f-horas" data-id="horas" type="number" inputmode="decimal" step="any" min="1" max="300" value="120" aria-describedby="a-horas"><span>h</span></div><p id="a-horas">Estimación de horas facturables al mes</p></div></div></fieldset><fieldset><legend>Gastos</legend><div class="campos"><div class="campo"><label for="f-gastos_fijos">Gastos fijos mensuales</label><div class="caja"><input id="f-gastos_fijos" data-id="gastos_fijos" type="number" inputmode="decimal" step="any" min="0" max="2000" value="300" aria-describedby="a-gastos_fijos"><span>€</span></div><p id="a-gastos_fijos">Alquiler, internet, seguros, etc.</p></div><div class="campo"><label for="f-gastos_variables">Gastos variables mensuales</label><div class="caja"><input id="f-gastos_variables" data-id="gastos_variables" type="number" inputmode="decimal" step="any" min="0" max="1500" value="150" aria-describedby="a-gastos_variables"><span>€</span></div><p id="a-gastos_variables">Materiales, desplazamientos, etc.</p></div></div></fieldset><fieldset><legend>Objetivo</legend><div class="campos"><div class="campo"><label for="f-sueldo_bruto">Sueldo bruto deseado</label><div class="caja"><input id="f-sueldo_bruto" data-id="sueldo_bruto" type="number" inputmode="decimal" step="any" min="0" max="5000" value="1500" aria-describedby="a-sueldo_bruto"><span>€</span></div><p id="a-sueldo_bruto">Cuánto quieres ganar neto antes de impuestos</p></div></div></fieldset><fieldset><legend>Impuestos</legend><div class="campos"><div class="campo"><label for="f-impuesto_pct">Tipo impositivo estimado</label><div class="caja"><input id="f-impuesto_pct" data-id="impuesto_pct" type="number" inputmode="decimal" step="any" min="0" max="50" value="20" aria-describedby="a-impuesto_pct"><span>%</span></div><p id="a-impuesto_pct">Compruébalo en la web de la Agencia Tributaria</p></div></div></fieldset></form>
+<aside class="tarjeta res" aria-label="Resultado"><div id="res" aria-live="polite"></div><div class="barra" id="barra" aria-hidden="true"></div><ul class="leyenda" id="leyenda"></ul>
+<div class="acciones"><button class="pr" id="bEnlace">Copiar enlace con mis datos</button><button id="bCsv">Descargar CSV</button><button id="bImprimir">Imprimir</button><button id="bInicio">Volver al ejemplo</button></div><p class="nota" id="dicho" role="status"></p></aside>
+</div>
+
+<section aria-labelledby="he"><h2 id="he">Comparativa por horas al mes</h2><div class="tarjeta tabla"><table id="esc"></table></div></section>
+<section class="texto" id="como"><h2>Cómo se calcula</h2><p>Empiezas como autónomo y no tienes claro cuánto cobrar por hora. Esta calculadora te da una cifra real basada en tus costes fijos, variables, el sueldo que quieres llevarte y los impuestos que tocará pagar. No sirve de nada copiar precios de la competencia si tus números no cuadran. Rellena los campos, pulsa calcular y obtienes el mínimo que debes facturar para que el negocio sea viable desde el primer mes.</p><h2>Cómo se calcula tu precio hora</h2><p>La fórmula suma tus gastos fijos mensuales, los gastos variables mensuales y el sueldo bruto deseado. A ese total se le aplica el tipo impositivo estimado para cubrir la carga fiscal. El resultado final se divide entre las horas facturables que prevés trabajar al mes.</p><p>Con los valores de partida: 300 euros de gastos fijos, 150 euros de variables, 1.500 euros de sueldo bruto deseado y un 20 % de tipo impositivo, el precio por hora recomendado es 19,50 euros para 120 horas facturables al mes.</p><h2>Datos que tienes que meter</h2><p>Horas al mes: pon una estimación realista de horas que vas a poder facturar, no las que vas a estar delante del ordenador. Descuenta vacaciones, bajas, gestiones y tiempo comercial.</p><p>Gastos fijos mensuales: alquiler, internet, seguros, suscripciones, cuota de gestoría, amortización de equipos. Todo lo que pagas sí o sí.</p><p>Gastos variables mensuales: materiales, desplazamientos, dietas, comisiones de plataformas, publicidad puntual. Lo que solo sale si hay trabajo.</p><p>Sueldo bruto deseado: lo que quieres ingresar en tu cuenta personal antes de impuestos. No pongas lo que te gustaría, pon lo que necesitas para vivir.</p><p>Tipo impositivo estimado: consulta tu tramo en la web de la Agencia Tributaria y añade la cuota de autónomos como porcentaje sobre tus ingresos brutos.</p><h2>Lo que se te olvida meter en la cuenta</h2><p>Muchos autónomos novatos calculan solo lo evidente. Olvidan la provisión para impuestos trimestrales si el tipo estimado se queda corto, la reserva para periodos de baja facturación o vacaciones no pagadas, y el coste de oportunidad de no cotizar por contingencias profesionales.</p><p>Tampoco suelen incluir la formación continua, la renovación de hardware cada tres o cuatro años, ni el margen para impagos de clientes. Si no metes una partida para imprevistos, el precio hora del ejemplo se queda corto en cuanto surge una avería o un trimestre flojo.</p><h2>Del resultado a tu tarifa real</h2><p>El número que te da la calculadora es tu suelo, no tu techo. Si el mercado paga más, sube el precio. Si tu valor diferencial lo permite, cobra por proyecto o por valor, no por hora.</p><p>Usa la cifra para saber cuándo decir que no. Si un cliente ofrece menos de tu precio hora recomendado, estás pagando por trabajar. Añade un margen de negociación sobre el resultado para poder ofrecer descuentos sin bajar de tu mínimo.</p><h2>Revisa los números cada trimestre</h2><p>Los gastos fijos suben, la cuota de autónomos cambia, tu sueldo deseado crece y las horas facturables reales rara vez coinciden con la estimación inicial. Vuelve a la calculadora cada tres meses con los datos reales de tu contabilidad.</p><p>Ajusta el tipo impositivo si has cambiado de tramo o si la cuota plana ha terminado. Mantener el precio hora actualizado es la única forma de no trabajar a pérdida sin darte cuenta.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Por qué el sueldo que pido es bruto y no neto?</summary><p>Porque la calculadora aplica el tipo impositivo sobre el total (gastos + sueldo) para estimar la carga fiscal completa. Si metes el neto, el cálculo de impuestos sale mal y te quedas corto.</p></details><details><summary>¿Qué hago si mis horas facturables reales son mucho menores a la estimación?</summary><p>Vuelve a calcular con la cifra real. Si facturas 80 horas en vez de 120, tu precio hora sube automáticamente. No bajes el precio para compensar; reduce gastos o sube la tarifa.</p></details><details><summary>¿El tipo impositivo incluye IVA?</summary><p>No. El IVA es un dinero que cobras para Hacienda y no es tuyo. El tipo impositivo estimado cubre IRPF y cotizaciones. El IVA se repercute en la factura aparte.</p></details><details><summary>¿Sirve esta calculadora para sociedades (SL) o solo para autónomos persona física?</summary><p>Está pensada para autónomos persona física. En una SL la estructura de costes, retribuciones (nómina vs dividendos) e impuestos (Impuesto de Sociedades) es distinta y requiere otro modelo.</p></details></section>
+</main>
+<footer><div class="w"><p>Es una estimación para decidir precios, no asesoramiento fiscal. Las marcas citadas son de sus dueños y no tienen relación con esta página. Tus datos no salen de tu navegador. Texto escrito con ayuda de inteligencia artificial y revisado. Actualizado el 23/12/2026.</p></div></footer>
+<script>
+function compilar(texto, nombres) {
+  var s = String(texto), i = 0, hondo = 0;
+  var FUN = { min: [2, 9, Math.min], max: [2, 9, Math.max], abs: [1, 1, Math.abs], techo: [1, 1, Math.ceil], suelo: [1, 1, Math.floor], raiz: [1, 1, Math.sqrt], redondear: [1, 2, function (x, d) { var p = Math.pow(10, d || 0); return Math.round(x * p) / p; }], si: [3, 3, null] };
+  var tiene = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  if (s.length > 400) throw new Error('la fórmula es demasiado larga');
+  function mira() { while (s[i] === ' ') i++; return s[i]; }
+  function come(t) { mira(); if (s.slice(i, i + t.length) === t) { i += t.length; return true; } return false; }
+  function ambos(a, b, f) { return function (v) { var x = a(v), y = b(v); return x === null || y === null ? null : f(x, y); }; }
+  function expresion() {
+    if (++hondo > 40) throw new Error('demasiados paréntesis');
+    var a = suma(), ops = ['<=', '>=', '==', '!=', '<', '>'];
+    for (var k = 0; k < ops.length; k++) if (come(ops[k])) { var o = ops[k]; a = ambos(a, suma(), function (x, y) { return +(o === '<=' ? x <= y : o === '>=' ? x >= y : o === '==' ? x === y : o === '!=' ? x !== y : o === '<' ? x < y : x > y); }); break; }
+    hondo--; return a;
+  }
+  function suma() { var a = producto(); for (;;) { if (come('+')) a = ambos(a, producto(), function (x, y) { return x + y; }); else if (come('-')) a = ambos(a, producto(), function (x, y) { return x - y; }); else return a; } }
+  function producto() { var a = signo(); for (;;) { if (come('*')) a = ambos(a, signo(), function (x, y) { return x * y; }); else if (come('/')) a = ambos(a, signo(), function (x, y) { return x / y; }); else return a; } }
+  function signo() { if (come('-')) { var a = signo(); return function (v) { var x = a(v); return x === null ? null : -x; }; } var b = atomo(); if (come('^')) b = ambos(b, signo(), Math.pow); return b; }
+  function atomo() {
+    mira();
+    if (come('(')) { var e = expresion(); if (!come(')')) throw new Error('falta un paréntesis en «' + s + '»'); return e; }
+    var num = /^\d+(\.\d+)?/.exec(s.slice(i));
+    if (num) { i += num[0].length; var n = +num[0]; return function () { return n; }; }
+    var nom = /^[a-z_][a-z0-9_]*/.exec(s.slice(i));
+    if (!nom) throw new Error('no entiendo «' + s.slice(i, i + 12) + '» en «' + s + '»');
+    var id = nom[0]; i += id.length;
+    if (id === 'imposible') return function () { return null; };
+    if (come('(')) {
+      if (!tiene(FUN, id)) throw new Error('no existe la función «' + id + '»');
+      var args = []; if (!come(')')) { do args.push(expresion()); while (come(',')); if (!come(')')) throw new Error('falta un paréntesis en «' + s + '»'); }
+      if (args.length < FUN[id][0] || args.length > FUN[id][1]) throw new Error('«' + id + '» no lleva ' + args.length + ' datos');
+      if (id === 'si') return function (v) { var c = args[0](v); return c === null ? null : c ? args[1](v) : args[2](v); };
+      return function (v) { var x = args.map(function (a) { return a(v); }); return x.indexOf(null) >= 0 ? null : FUN[id][2].apply(null, x); };
+    }
+    if (nombres.indexOf(id) < 0) throw new Error('«' + id + '» no es ningún dato conocido');
+    return function (v) { return v[id]; };
+  }
+  var f = expresion(); mira();
+  if (i < s.length) throw new Error('sobra «' + s.slice(i, i + 12) + '» en «' + s + '»');
+  return f;
+}
+function calculadora(spec) {
+  var de = function (a) { return (a || []).map(function (c) { return c.id; }); };
+  var nombres = de(spec.campos).concat(de(spec.plataformas && spec.plataformas.campos));
+  var pasos = spec.calculos.map(function (c) { var f = compilar(c.formula, nombres.slice()); nombres.push(c.id); return [c.id, f]; });
+  var partes = (spec.reparto || []).map(function (p) { return [p.nombre, compilar(p.formula, nombres)]; });
+  return function (valores, plataforma) {
+    var v = {}, k, o = spec.plataformas && (spec.plataformas.opciones.filter(function (x) { return x.id === plataforma; })[0] || spec.plataformas.opciones[0]);
+    if (o) for (k in o.valores) v[k] = o.valores[k];
+    for (k in valores) v[k] = valores[k];
+    pasos.forEach(function (p) { v[p[0]] = p[1](v); });
+    v.__reparto = partes.map(function (p) { return { nombre: p[0], valor: p[1](v) }; });
+    return v;
+  };
+}
+(function(){
+'use strict';
+var S={"campos":[{"id":"horas","nombre":"Horas al mes","unidad":"h","defecto":120,"min":1,"max":300,"ayuda":"Estimación de horas facturables al mes","grupo":"Tu trabajo"},{"id":"gastos_fijos","nombre":"Gastos fijos mensuales","unidad":"€","defecto":300,"min":0,"max":2000,"ayuda":"Alquiler, internet, seguros, etc.","grupo":"Gastos"},{"id":"gastos_variables","nombre":"Gastos variables mensuales","unidad":"€","defecto":150,"min":0,"max":1500,"ayuda":"Materiales, desplazamientos, etc.","grupo":"Gastos"},{"id":"sueldo_bruto","nombre":"Sueldo bruto deseado","unidad":"€","defecto":1500,"min":0,"max":5000,"ayuda":"Cuánto quieres ganar neto antes de impuestos","grupo":"Objetivo"},{"id":"impuesto_pct","nombre":"Tipo impositivo estimado","unidad":"%","defecto":20,"min":0,"max":50,"ayuda":"Compruébalo en la web de la Agencia Tributaria","grupo":"Impuestos"}],"calculos":[{"id":"total_gastos","formula":"gastos_fijos + gastos_variables"},{"id":"impuestos","formula":"si(total_gastos + sueldo_bruto > 0, redondear((total_gastos + sueldo_bruto) * impuesto_pct / 100, 2), imposible)"},{"id":"coste_hora","formula":"si(horas > 0, redondear((total_gastos + sueldo_bruto + impuestos) / horas, 2), imposible)"}],"resultados":[{"id":"coste_hora","nombre":"Precio por hora recomendado","unidad":"€","explica":"Se suman los gastos fijos, los gastos variables y el sueldo bruto deseado, se calcula el impuesto correspondiente al porcentaje indicado y se divide todo entre el número de horas facturables al mes.","principal":true}],"ejemplos":[{"entradas":{"horas":100,"gastos_fijos":250,"gastos_variables":100,"sueldo_bruto":1300,"impuesto_pct":18},"espera":{"coste_hora":19.47}},{"entradas":{"horas":80,"gastos_fijos":400,"gastos_variables":200,"sueldo_bruto":1800,"impuesto_pct":22},"espera":{"coste_hora":36.6}},{"entradas":{"horas":140,"gastos_fijos":150,"gastos_variables":80,"sueldo_bruto":1200,"impuesto_pct":15},"espera":{"coste_hora":11.75}},{"entradas":{"horas":60,"gastos_fijos":500,"gastos_variables":300,"sueldo_bruto":2000,"impuesto_pct":25},"espera":{"coste_hora":58.33}},{"entradas":{"horas":120,"gastos_fijos":350,"gastos_variables":150,"sueldo_bruto":1600,"impuesto_pct":20},"espera":{"coste_hora":21}}],"escenarios":{"campo":"horas","valores":[60,80,100,120,140]},"reparto":[{"nombre":"Gastos fijos","formula":"gastos_fijos"},{"nombre":"Gastos variables","formula":"gastos_variables"},{"nombre":"Sueldo bruto","formula":"sueldo_bruto"},{"nombre":"Impuestos","formula":"impuestos"}],"modelo":"groq/openai/gpt-oss-120b","revisado_por":"groq/openai/gpt-oss-120b"},calc=calculadora(S),$=function(q){return document.querySelector(q);},todos=function(q){return [].slice.call(document.querySelectorAll(q));};
+var ops=S.plataformas?S.plataformas.opciones:[],elegida=ops.length?ops[0].id:null;
+var esE=function(u){return u==='€'||u==='%';};
+function fmt(n,u){if(n===null||!isFinite(n))return 'No se puede';var d=esE(u)?2:(Math.abs(n%1)>0?2:0);return n.toLocaleString('es-ES',{minimumFractionDigits:u==='%'?1:d,maximumFractionDigits:u==='%'?1:d,useGrouping:'always'}).replace('-','−')+(u?' '+u:'');}
+function valor(r,n){return fmt(n,r.unidad);}
+function num(inp,def){var x=parseFloat(String(inp.value).replace(',','.')),min=+inp.min,max=+inp.max;var mal=isFinite(x)&&(x<min||x>max);var c=inp.closest('.campo')||inp.closest('div');c.classList.toggle('fuera',mal);inp.setAttribute('aria-invalid',mal);return isFinite(x)?Math.min(max,Math.max(min,x)):def;}
+function lee(){var v={},pv={};S.campos.forEach(function(c){v[c.id]=num($('#f-'+c.id),c.defecto);});ops.forEach(function(o){pv[o.id]={};S.plataformas.campos.forEach(function(c){pv[o.id][c.id]=num($('#p-'+o.id+'-'+c.id),o.valores[c.id]);});});return{v:v,pv:pv};}
+function todo(d,plat,cambio){var v={},k;if(plat)for(k in d.pv[plat])v[k]=d.pv[plat][k];for(k in d.v)v[k]=d.v[k];for(k in cambio||{})v[k]=cambio[k];return calc(v,plat);}
+var pri=S.resultados.filter(function(r){return r.principal;})[0]||S.resultados[0];
+var el=function(h){return String(h).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function pinta(){
+  var d=lee(),r=todo(d,elegida),n=r[pri.id];
+  var nombre=ops.length?ops.filter(function(o){return o.id===elegida;})[0].nombre:'';
+  var h='<div class="principal"><span class="nota">'+el(pri.nombre)+(nombre?' en '+el(nombre):'')+'</span><span class="cifra '+(n<0?'pierde':'gana')+'" data-r="'+pri.id+'">'+valor(pri,n)+'</span>'+(pri.signo&&n!==null?'<span class="estado '+(n<0?'pierde">▼ Pierdes dinero':n===0?'">= Ni ganas ni pierdes':'gana">▲ Ganas dinero')+'</span>':'')+'</div>';
+  h+=S.resultados.filter(function(x){return x!==pri;}).map(function(x){return '<div class="fila" title="'+el(x.explica)+'"><span>'+el(x.nombre)+'</span><span class="cifra'+(r[x.id]<0?' pierde':'')+'" data-r="'+x.id+'">'+valor(x,r[x.id])+'</span></div>';}).join('');
+  $('#res').innerHTML=h;
+  if(S.reparto){var suma=r.__reparto.reduce(function(a,p){return a+Math.max(0,p.valor||0);},0)||1;
+    $('#barra').innerHTML=r.__reparto.map(function(p,i){return '<i class="t'+(i%5)+'" style="width:'+(100*Math.max(0,p.valor||0)/suma)+'%"></i>';}).join('');
+    $('#leyenda').innerHTML=r.__reparto.map(function(p,i){return '<li><i class="t'+(i%5)+'"></i><span>'+el(p.nombre)+'</span><b>'+fmt(p.valor,pri.unidad)+'</b></li>';}).join('');}
+  if(ops.length){var res=ops.map(function(o){return todo(d,o.id);}),mejor=Math.max.apply(null,res.map(function(x){return x[pri.id]===null?-Infinity:x[pri.id];}));
+    ops.forEach(function(o,i){var a=$('article[data-plat="'+o.id+'"]'),x=res[i];a.classList.toggle('sel',o.id===elegida);
+      a.querySelector('.marcas').innerHTML=(x[pri.id]===mejor?'<span class="chapa">★ La que más deja</span>':'')+(o.id===elegida?'<span class="chapa el">✓ En el resultado</span>':'');
+      var g=a.querySelector('.grande');g.textContent=valor(pri,x[pri.id]);g.className='grande '+(x[pri.id]<0?'pierde':'gana');g.dataset.r=pri.id;
+      a.querySelector('.sub').innerHTML=S.resultados.filter(function(y){return y!==pri;}).slice(0,3).map(function(y){return el(y.nombre)+': <b>'+valor(y,x[y.id])+'</b>';}).join('<br>');});}
+  if(S.escenarios)$('#esc').innerHTML=tabla(d).map(function(f,i){var t=i?'td':'th';return (i===0?'<thead>':'')+'<tr'+(f.tuyo?' class="tuyo"':'')+'>'+f.celdas.map(function(c,j){return '<'+t+(i===0?' scope="col"':'')+'>'+el(c)+(j===0&&f.tuyo?' ◀ tu precio':'').replace('precio',S.escenarios.campo==='pvp'?'precio':'valor')+'</'+t+'>';}).join('')+'</tr>'+(i===0?'</thead>':'');}).join('');
+}
+function tabla(d){
+  var campo=S.campos.filter(function(c){return c.id===S.escenarios.campo;})[0],vals=S.escenarios.valores.slice();
+  if(vals.indexOf(d.v[campo.id])<0)vals.push(d.v[campo.id]);vals.sort(function(a,b){return a-b;});
+  var cols=ops.length?ops.map(function(o){return{t:o.nombre,p:o.id,r:pri};}):S.resultados.slice(0,4).map(function(r){return{t:r.nombre,p:null,r:r};});
+  var filas=[{celdas:[campo.nombre.replace(/\s*\(.*\)/,'')].concat(cols.map(function(c){return ops.length?c.t.replace(/\s*\(.*\)/,''):c.t;}))}];
+  vals.forEach(function(x){var cambio={};cambio[campo.id]=x;filas.push({tuyo:x===d.v[campo.id],celdas:[fmt(x,campo.unidad)].concat(cols.map(function(c){return valor(c.r,todo(d,c.p,cambio)[c.r.id]);}))});});
+  return filas;
+}
+// Solo lo que se ha tocado va en el enlace, detrás de la almohadilla: no llega a ningún servidor.
+function enlace(){var d=lee(),q=new URLSearchParams();S.campos.forEach(function(c){if(d.v[c.id]!==c.defecto)q.set(c.id,d.v[c.id]);});ops.forEach(function(o){S.plataformas.campos.forEach(function(c){if(d.pv[o.id][c.id]!==o.valores[c.id])q.set(o.id+'.'+c.id,d.pv[o.id][c.id]);});});if(elegida&&elegida!==ops[0].id)q.set('plataforma',elegida);return location.href.split('#')[0]+'#'+q;}
+function carga(){new URLSearchParams(location.hash.slice(1)).forEach(function(v,k){if(k==='plataforma'){if(ops.some(function(o){return o.id===v;}))elegida=v;return;}var p=k.split('.'),i=document.getElementById(p.length>1?'p-'+p[0]+'-'+p[1]:'f-'+k);if(i&&isFinite(parseFloat(v)))i.value=parseFloat(v);});}
+function csv(){var d=lee(),f=[];var n=function(x){return x===null?'no se puede':String(Math.round(x*100)/100).replace('.',',');};var q=function(x){x=String(x);if(/^[=+\-@]/.test(x)&&isNaN(x.replace(',','.')))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
+  var cols=ops.length?ops:[{id:null,nombre:'Valor'}];
+  f.push(['Dato'].concat(cols.map(function(o){return o.nombre;})));
+  S.campos.forEach(function(c){f.push([c.nombre+' ('+c.unidad+')'].concat(cols.map(function(){return n(d.v[c.id]);})));});
+  if(ops.length)S.plataformas.campos.forEach(function(c){f.push([c.nombre+' ('+c.unidad+')'].concat(cols.map(function(o){return n(d.pv[o.id][c.id]);})));});
+  S.resultados.forEach(function(r){f.push([r.nombre+' ('+r.unidad+')'].concat(cols.map(function(o){return n(todo(d,o.id)[r.id]);})));});
+  if(S.escenarios){f.push([]);f=f.concat(tabla(d).map(function(x){return x.celdas;}));}
+  return '\ufeff'+f.map(function(l){return l.map(q).join(';');}).join('\r\n');}
+document.addEventListener('input',function(ev){if(ev.target.tagName==='INPUT'){pinta();history.replaceState(null,'',enlace());}});
+todos('.elegir').forEach(function(b){b.onclick=function(){elegida=b.dataset.plat;pinta();history.replaceState(null,'',enlace());$('.res').scrollIntoView({block:'nearest'});};});
+var dice=function(t){$('#dicho').textContent=t;};
+$('#bEnlace').onclick=function(){var u=enlace();history.replaceState(null,'',u);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){dice('Enlace copiado: guárdalo o mándalo y se abrirá con estos números.');},function(){dice('El enlace con tus datos está en la barra de direcciones: cópialo de ahí.');});};
+$('#bCsv').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='calculo.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+$('#bImprimir').onclick=function(){print();};
+$('#bInicio').onclick=function(){todos('input').forEach(function(i){i.value=i.defaultValue;});elegida=ops.length?ops[0].id:null;history.replaceState(null,'',location.href.split('#')[0]);dice('');pinta();};
+carga();pinta();
+addEventListener('hashchange',function(){carga();pinta();});
+})();
+</script></body></html>
